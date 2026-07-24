@@ -146,5 +146,26 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, oklch(0.35 0.13 260 / 0.35), transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, oklch(0.4 0.15 245 / 0.25), transparent 60%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
   }
+}
+
+@utility glass-card {
+  background: color-mix(in oklab, var(--card) 70%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  box-shadow: var(--shadow-glass);
+}
+
+@utility btn-hero {
+  background-image: var(--gradient-primary);
+  color: var(--primary-foreground);
+  box-shadow: var(--shadow-elegant);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  &:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  &:active { transform: translateY(0); }
 }
