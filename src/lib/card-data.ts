@@ -107,11 +107,28 @@ export function buildVCard(d: CardData): string {
 
 export function downloadVCard(d: CardData) {
   const vcf = buildVCard(d);
+  const filename = `${d.name.replace(/\s+/g, "_")}.vcf`;
+  const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
+  const isIOS = /iPad|iPhone|iPod/.test(ua);
+  const isAndroid = /Android/.test(ua);
+
+  // iOS Safari opens the native "Add Contact" sheet only when the browser
+  // navigates to a data: URL with the text/vcard MIME type. A blob download
+  // is ignored on iOS. Android Chrome handles data: URLs the same way and
+  // routes them straight to the Contacts app.
+  if (isIOS || isAndroid) {
+    const dataUrl = `data:text/vcard;charset=utf-8,${encodeURIComponent(vcf)}`;
+    window.location.href = dataUrl;
+    return;
+  }
+
+  // Desktop fallback: download the .vcf so Outlook / Contacts / Address Book
+  // can import it.
   const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${d.name.replace(/\s+/g, "_")}.vcf`;
+  a.download = filename;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
