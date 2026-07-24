@@ -1,5 +1,4 @@
 import profileImage from "@/assets/profile.jpg";
-import coverImage from "@/assets/cover.jpg";
 
 export type SocialLink = {
   name: string;
@@ -17,7 +16,6 @@ export type QrCard = {
 
 export type CardData = {
   profileImage: string;
-  coverImage: string;
   name: string;
   firstName: string;
   lastName: string;
@@ -37,7 +35,6 @@ export type CardData = {
 
 export const cardData: CardData = {
   profileImage,
-  coverImage,
   name: "Ravikumar Rangari",
   firstName: "Ravikumar",
   lastName: "Rangari",
@@ -53,11 +50,9 @@ export const cardData: CardData = {
   about:
     "Helping businesses with Digital Transformation, SAP Consulting, AI Solutions, Enterprise Software Development, HRMS, ERP, Web & Mobile Applications.",
   socialLinks: [
-    { name: "LinkedIn", url: "https://www.linkedin.com/company/sriainfotech", icon: "Linkedin" },
-    { name: "Instagram", url: "https://www.instagram.com/sriainfotech", icon: "Instagram" },
-    { name: "Facebook", url: "https://www.facebook.com/sriainfotech", icon: "Facebook" },
-    { name: "X", url: "https://x.com/sriainfotech", icon: "Twitter" },
-    { name: "YouTube", url: "https://www.youtube.com/@sriainfotech", icon: "Youtube" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/ravikumar-r-53265a22a/", icon: "Linkedin" },
+    { name: "Instagram", url: "https://www.instagram.com/ravikumarrangari?igsh=MW83bTRlNGl3OThnZA==", icon: "Instagram" },
+    { name: "Facebook", url: "https://www.facebook.com/ravikumar.rangari", icon: "Facebook" },
     { name: "Website", url: "https://www.sriainfotech.com", icon: "Globe" },
   ],
   qrCodes: [
@@ -112,13 +107,15 @@ export function downloadVCard(d: CardData) {
   const isIOS = /iPad|iPhone|iPod/.test(ua);
   const isAndroid = /Android/.test(ua);
 
-  // iOS Safari opens the native "Add Contact" sheet only when the browser
-  // navigates to a data: URL with the text/vcard MIME type. A blob download
-  // is ignored on iOS. Android Chrome handles data: URLs the same way and
-  // routes them straight to the Contacts app.
+  // On mobile, navigate to the real, server-hosted .vcf file rather than a
+  // client-generated data:/blob: URL. A genuine network response with a
+  // text/vcard Content-Type is what a "scan this QR to save contact" code
+  // actually points to, and both iOS Safari and Android Chrome reliably hand
+  // that off to the native Contacts app — client-generated URLs are blocked
+  // (Android blocks top-level data: navigation) or inconsistent across
+  // in-app browsers/WebViews in a way a real URL isn't.
   if (isIOS || isAndroid) {
-    const dataUrl = `data:text/vcard;charset=utf-8,${encodeURIComponent(vcf)}`;
-    window.location.href = dataUrl;
+    window.location.href = "/contact.vcf";
     return;
   }
 
