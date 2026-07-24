@@ -2,10 +2,7 @@ import { motion } from "framer-motion";
 import {
   Phone,
   MessageCircle,
-  Mail,
-  Briefcase,
   Globe,
-  MapPin,
   Linkedin,
   Instagram,
   Facebook,
@@ -14,7 +11,6 @@ import {
   Heart,
   type LucideIcon,
 } from "lucide-react";
-import { ContactCard } from "./ContactCard";
 import { QrTile } from "./QrTile";
 import { ShareButton } from "./ShareButton";
 import { downloadVCard, type CardData } from "@/lib/card-data";
@@ -37,25 +33,6 @@ export function DigitalCard({ data }: { data: CardData }) {
   const telHref = `tel:${data.phone}`;
   const waHref = `https://wa.me/${data.whatsapp.replace(/[^\d]/g, "")}`;
   const websiteHref = data.website;
-
-  const contacts: Array<{ icon: LucideIcon; label: string; value: string; href: string }> = [
-    { icon: Phone, label: "Mobile", value: data.phone, href: telHref },
-    { icon: MessageCircle, label: "WhatsApp", value: data.whatsapp, href: waHref },
-    { icon: Mail, label: "Email", value: data.email, href: `mailto:${data.email}` },
-    {
-      icon: Briefcase,
-      label: "Business Email",
-      value: data.businessEmail,
-      href: `mailto:${data.businessEmail}`,
-    },
-    { icon: Globe, label: "Website", value: data.website.replace(/^https?:\/\//, ""), href: data.website },
-    {
-      icon: MapPin,
-      label: "Office Address",
-      value: data.address,
-      href: `https://maps.google.com/?q=${encodeURIComponent(data.address)}`,
-    },
-  ];
 
   return (
     <div className="relative mx-auto min-h-screen w-full max-w-xl pb-32">
@@ -121,43 +98,19 @@ export function DigitalCard({ data }: { data: CardData }) {
         </div>
       </section>
 
-      {/* Contact info */}
-      <section className="mt-10 px-4">
-        <SectionTitle eyebrow="Get in touch" title="Contact Information" />
-        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {contacts.map((c, i) => (
-            <ContactCard key={c.label} {...c} index={i} />
-          ))}
-        </div>
-      </section>
-
       {/* QR section */}
-      <section className="mt-12 px-4">
+      <section className="mt-10 px-4">
         <SectionTitle eyebrow="Instantly" title="Connect With Me" />
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
           {data.qrCodes.map((qr, i) => (
             <QrTile key={qr.label} qr={qr} index={i} />
           ))}
         </div>
       </section>
 
-      {/* About */}
-      <section className="mt-12 px-4">
-        <SectionTitle eyebrow="About" title={`About ${data.company}`} />
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="glass-card mt-4 rounded-3xl p-5 text-sm leading-relaxed text-muted-foreground"
-        >
-          {data.about}
-        </motion.p>
-      </section>
-
       {/* Socials */}
       <section className="mt-12 px-4">
-        <SectionTitle eyebrow="Follow" title="On Social" />
+        <SectionTitle eyebrow="Follow" title="Connect on Social" />
         <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-6">
           {data.socialLinks.map((s, i) => {
             const Icon = socialIconMap[s.icon] ?? Globe;
@@ -182,6 +135,20 @@ export function DigitalCard({ data }: { data: CardData }) {
             );
           })}
         </div>
+      </section>
+
+      {/* About */}
+      <section className="mt-12 px-4">
+        <SectionTitle eyebrow="About" title={`About ${data.company}`} />
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="glass-card mt-4 rounded-3xl p-5 text-sm leading-relaxed text-muted-foreground"
+        >
+          {data.about}
+        </motion.p>
       </section>
 
       <footer className="mt-14 px-4 pb-4 text-center text-xs text-muted-foreground">
