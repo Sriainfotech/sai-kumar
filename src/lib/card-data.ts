@@ -114,15 +114,27 @@ export function downloadVCard(d: CardData) {
   const isIOS = /iPad|iPhone|iPod/.test(ua);
   const isAndroid = /Android/.test(ua);
 
-  // On mobile, navigate to the real, server-hosted .vcf file rather than a
-  // client-generated data:/blob: URL. A genuine network response with a
-  // text/vcard Content-Type is what a "scan this QR to save contact" code
-  // actually points to, and both iOS Safari and Android Chrome reliably hand
-  // that off to the native Contacts app — client-generated URLs are blocked
-  // (Android blocks top-level data: navigation) or inconsistent across
-  // in-app browsers/WebViews in a way a real URL isn't.
-  if (isIOS || isAndroid) {
+  // iOS Safari opens the native "Add Contact" sheet directly when navigating
+  // to a real, server-hosted .vcf file with a text/vcard Content-Type.
+  if (isIOS) {
     window.location.href = "/contact.vcf";
+    return;
+  }
+
+  // Android Chrome doesn't do the same inline handoff on direct navigation —
+  // worse, navigating straight to an already-visited URL triggers a
+  // "Download file again?" interstitial instead of anything useful. A
+  // programmatic <a download> click goes through Chrome's normal download
+  // flow instead, which shows a "Download complete" notification with an
+  // "Open" action — tapping it hands off to Contacts via the .vcf file
+  // association, same as opening the file from a Files app.
+  if (isAndroid) {
+    const a = document.createElement("a");
+    a.href = "/contact.vcf";
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
     return;
   }
 
