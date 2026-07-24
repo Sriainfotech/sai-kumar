@@ -44,7 +44,7 @@ export const cardData: CardData = {
   phone: "+919701314138",
   whatsapp: "+919701314138",
   email: "ravirangari@sriainfotech.com",
-  businessEmail: "info@sriainfotech.com",
+  businessEmail: "sales@sriainfotech.com",
   website: "https://www.sriainfotech.com",
   address: "T-Hub, Hyderabad, Telangana, India",
   about:
