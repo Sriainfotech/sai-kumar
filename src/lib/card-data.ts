@@ -71,6 +71,13 @@ export const cardData: CardData = {
       icon: "MapPin",
     },
     {
+      label: "Innovation Cell T-Hub",
+      subtitle: "Office Location",
+      description: "Visit our T-Hub office",
+      url: "https://www.google.com/maps?q=17.4339057,78.3788131",
+      icon: "MapPin",
+    },
+    {
       label: "Sria Profile",
       subtitle: "Company Profile",
       description: "Explore SRIA Infotech",

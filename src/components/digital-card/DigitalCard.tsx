@@ -158,7 +158,7 @@ export function DigitalCard({ data }: { data: CardData }) {
         {/* Connect */}
         <section className="px-4 pb-3 pt-6 sm:px-6">
           <SectionEyebrow text="Connect" />
-          <div className="mt-3 grid grid-cols-3 gap-3">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {data.qrCodes.map((qr, i) => {
               const Icon = qrIconMap[qr.icon] ?? Globe;
               const isProfile = qr.label === "Sria Profile";
@@ -180,7 +180,7 @@ export function DigitalCard({ data }: { data: CardData }) {
         {/* Social */}
         <section className="px-4 pb-6 pt-6 sm:px-6">
           <SectionEyebrow text="Social" />
-          <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
+          <div className="mt-3 grid grid-cols-3 gap-3">
             {data.socialLinks
               .filter((s) => s.name !== "Website")
               .map((s, i) => {
