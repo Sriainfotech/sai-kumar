@@ -108,46 +108,32 @@ export function buildVCard(d: CardData): string {
 }
 
 export function downloadVCard(d: CardData) {
-  const vcf = buildVCard(d);
-  const filename = `${d.name.replace(/\s+/g, "_")}.vcf`;
   const ua = typeof navigator !== "undefined" ? navigator.userAgent : "";
   const isIOS = /iPad|iPhone|iPod/.test(ua);
   const isAndroid = /Android/.test(ua);
 
-  // iOS Safari opens the native "Add Contact" sheet directly when navigating
-  // to a real, server-hosted .vcf file with a text/vcard Content-Type.
+  // Both iOS Safari and Android Chrome trigger the native "Add to contacts"
+  // handoff when navigating to a REAL, server-hosted .vcf file with a
+  // correct text/vcard Content-Type header (see vercel.json). A blob: URL
+  // does NOT work for this on Android — blob downloads carry no real HTTP
+  // headers, so Chrome just silently saves the file into Downloads with no
+  // "Open with Contacts" prompt, which looks like it "didn't save" at all.
+  // Navigating to the real hosted file is what makes Chrome show its
+  // "Open with" system chooser instead of a silent download.
   if (isIOS) {
     window.location.href = "/contact.vcf";
     return;
   }
 
-  // Android Chrome doesn't do the same inline handoff on direct navigation —
-  // worse, navigating straight to an already-visited URL triggers a
-  // "Download file again?" interstitial instead of anything useful. A
-  // programmatic <a download> click is supposed to go through Chrome's
-  // normal download flow (a "Download complete" notification with an "Open"
-  // action that hands off to Contacts via the .vcf file association), but
-  // when the target URL is the server-hosted /contact.vcf, Chrome can honor
-  // that file's `Content-Disposition: inline` header over the anchor's
-  // `download` attribute and just display the vCard as text instead of
-  // saving it — so there's never an "Open" action to tap. Building the file
-  // as a Blob sidesteps that: blob: URLs carry no Content-Disposition, so
-  // the `download` attribute always wins and a real file lands in Downloads.
-  if (isAndroid) {
-    const blob = new Blob([vcf], { type: "text/x-vcard" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
+   if (isAndroid) {
+    window.location.href = "/contact-dl.vcf";
     return;
   }
 
   // Desktop fallback: download the .vcf so Outlook / Contacts / Address Book
   // can import it.
+  const vcf = buildVCard(d);
+  const filename = `${d.name.replace(/\s+/g, "_")}.vcf`;
   const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
