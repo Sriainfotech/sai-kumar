@@ -124,17 +124,25 @@ export function downloadVCard(d: CardData) {
   // Android Chrome doesn't do the same inline handoff on direct navigation —
   // worse, navigating straight to an already-visited URL triggers a
   // "Download file again?" interstitial instead of anything useful. A
-  // programmatic <a download> click goes through Chrome's normal download
-  // flow instead, which shows a "Download complete" notification with an
-  // "Open" action — tapping it hands off to Contacts via the .vcf file
-  // association, same as opening the file from a Files app.
+  // programmatic <a download> click is supposed to go through Chrome's
+  // normal download flow (a "Download complete" notification with an "Open"
+  // action that hands off to Contacts via the .vcf file association), but
+  // when the target URL is the server-hosted /contact.vcf, Chrome can honor
+  // that file's `Content-Disposition: inline` header over the anchor's
+  // `download` attribute and just display the vCard as text instead of
+  // saving it — so there's never an "Open" action to tap. Building the file
+  // as a Blob sidesteps that: blob: URLs carry no Content-Disposition, so
+  // the `download` attribute always wins and a real file lands in Downloads.
   if (isAndroid) {
+    const blob = new Blob([vcf], { type: "text/x-vcard" });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = "/contact.vcf";
+    a.href = url;
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
     return;
   }
 
