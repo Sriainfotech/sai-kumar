@@ -1,4 +1,4 @@
-import profileImage from "@/assets/profile.jpg";
+import profileImage from "@/assets/profile.png";
 
 export type SocialLink = {
   name: string;
@@ -35,24 +35,24 @@ export type CardData = {
 
 export const cardData: CardData = {
   profileImage,
-  name: "Ravikumar Rangari",
-  firstName: "Ravikumar",
-  lastName: "Rangari",
-  designation: "Co Founder & Executive Chairman",
+  name: "Sai Kumar Bonakurthi",
+  firstName: "Sai Kumar",
+  lastName: "Bonakurthi",
+  designation: "Founder & Managing Director",
   company: "SRIA Infotech",
-  tagline: "Empowering Businesses Through Technology.",
-  phone: "+919701314138",
-  whatsapp: "+919701314138",
-  email: "ravirangari@sriainfotech.com",
+  tagline: "Transforming Ideas Into Digital Reality.",
+  phone: "+919989795335",
+  whatsapp: "+919989795335",
+  email: "saikumarb@sriainfotech.com",
   businessEmail: "sales@sriainfotech.com",
   website: "https://www.sriainfotech.com",
   address: "T-Hub, Hyderabad, Telangana, India",
   about:
     "Helping businesses with Digital Transformation, SAP Consulting, AI Solutions, Enterprise Software Development, HRMS, ERP, Web & Mobile Applications.",
   socialLinks: [
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/ravikumar-r-53265a22a/", icon: "Linkedin" },
-    { name: "Instagram", url: "https://www.instagram.com/ravikumarrangari?igsh=MW83bTRlNGl3OThnZA==", icon: "Instagram" },
-    { name: "Facebook", url: "https://www.facebook.com/ravikumar.rangari", icon: "Facebook" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/saikumarb/", icon: "Linkedin" },
+    { name: "Instagram", url: "https://www.instagram.com/saikumarbonakurthi/", icon: "Instagram" },
+    { name: "Facebook", url: "https://www.facebook.com/ashwini.saikumar", icon: "Facebook" },
     { name: "Website", url: "https://www.sriainfotech.com", icon: "Globe" },
   ],
   qrCodes: [
